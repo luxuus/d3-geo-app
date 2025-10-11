@@ -10,5 +10,11 @@
   },
   "devDependencies": {
     "vite": "^7.1.2"
+  },
+  "dependencies": {
+    "@observablehq/plot": "^0.6.17",
+    "d3": "^7.9.0",
+    "shapefile": "^0.6.6",
+    "topojson-client": "^3.1.0"
   }
 }
