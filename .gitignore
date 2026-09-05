@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# GADM source data (2.76 GB GPKG + zip) — download separately, see scripts/README.md
+scripts/input/
+
+# Generated GeoJSON/Shapefiles — reproducible via scripts/gadm_to_clean.sh
+scripts/output/
