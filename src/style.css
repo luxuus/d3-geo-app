@@ -1,22 +1,212 @@
-.search__container {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
+:root {
+  --background: oklch(100% 0.00011 271.152);
+  --globe-border: oklch(0.74 0 0);
+  --globe-graticule: oklch(78.261% 0.00009 271.152);
+  --water: oklch(100% 0.00011 271.152);
+
+  --graticule: oklch;
+  --land: oklch(78.577% 0.00009 271.152);
+  --land-border: oklch(100% 0.00011 271.152 / 0.5);
+  --land-highlight: oklch(68.295% 0.00008 271.152);
+  --land-active: oklch(100% 0.00011 271.152);
+
+  --land-inactive: rgb(185, 185, 185);
+  --land-border-inactive: oklch(100% 0.00011 271.152);
+  --land-inactive-highlight: oklch(95% 0.00011 271.152);
+
+  --pattern-matching: oklch(0.35 0.13 144.14);
+  --pattern-matching-bg: oklch(0.82 0.33 147.51 / 0.21);
 }
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
 body {
-    background: #e0e0e0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--background);
+}
+
+.search__container {
+  position: relative;
+  height: 100%;
 }
 
 input {
-    font-size: 1.125rem;
+  font-size: 1.125rem;
 }
 
 input[type="text"] {
-    padding:  0.5rem 1rem;
+  padding-block: 0.5rem;
+  padding-inline: 0.5rem;
 }
 html {
-    font-family: "Inter", sans-serif;
+  font-family: "Inter", sans-serif;
+}
+
+/* Le globe occupe toute la fenêtre */
+.map__container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.map__container svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+button {
+  position: absolute;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  background: rgb(255, 255, 255);
+  padding: 0.5rem 1rem;
+  border: none;
+}
+
+button:hover,
+button:focus {
+  background: rgb(235, 235, 235);
+}
+
+button:active,
+button:focus {
+  outline: 3px solid rgb(215, 215, 215);
+}
+
+.globe-background {
+  fill: var(--water);
+}
+
+.globe-border {
+  fill: none;
+  stroke: var(--globe-border);
+  stroke-width: 1.5;
+}
+
+.globe-graticule {
+  fill: none;
+  stroke: var(--globe-graticule);
+  stroke-width: 0.5;
+}
+
+.adm {
+  fill: var(--land);
+  stroke: var(--land-border);
+  stroke-width: 0.1;
+}
+
+.adm--active {
+  fill: var(--land);
+  stroke-width: 1;
+}
+.adm--inactive {
+  fill: var(--land-inactive);
+}
+
+/* Régions inactives */
+.adm__0.adm--inactive {
+  fill: var(--land-inactive);
+  stroke: var(--land-border-inactive);
+}
+.adm__1.adm--inactive {
+}
+.adm__2.adm--inactive {
+}
+.adm__3.adm--inactive {
+}
+
+/* Régions actives */
+.adm__0.adm--active {
+  stroke: var(--land-border);
+  fill: var(--land);
+  stroke-width: 1;
+}
+.adm__1.adm--active {
+}
+.adm__2.adm--active {
+}
+.adm__3.adm--active {
+}
+
+.adm--active:hover {
+  stroke: rgb(0, 0, 0);
+  stroke-width: 1;
+  fill: var(--land-highlight);
+}
+
+/* Recherche superposée au globe */
+.regions-search-wrapper {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  width: min(24rem, calc(100% - 2rem));
+}
+
+.regions-search-input {
+  display: flex;
+  flex-direction: column;
+}
+
+.regions-search-dropdown {
+  position: absolute;
+  width: 100%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.regions-item {
+  padding-block: 0.5rem;
+  padding-inline: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  background: white;
+}
+
+.regions-item:nth-last-child {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
 }
 
 .country {
+  font-weight: 400;
+  background-color: rgb(224, 224, 224);
+  padding-inline: 0.5rem;
+  border-radius: 0.25rem;
+}
+.regions-item:hover {
+  background: rgb(238, 238, 238);
+}
+
+.pattern {
+  color: var(--pattern-matching);
+  background: var(--pattern-matching-bg);
+  padding-inline: 0.05rem;
+  border-radius: 0.25rem;
+}
+
+.regions-adm {
+  padding-block: 0.5rem;
+  padding-inline: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  background: white;
+}
+
+.regions-adm span {
+  color: oklch(0.42 0.01 0);
+  background: oklch(0.92 0 0 / 0.37);
+  padding-inline: 0.75em;
+  padding-block: 0.25rem;
+  border-radius: 0.25rem;
+  width: 100%;
 }

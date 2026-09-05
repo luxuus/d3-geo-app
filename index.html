@@ -16,15 +16,26 @@
   <body>
     <div id="app">
       <div class="search__container">
-        <label for="region-search">Search for a region</label>
-        <input id="region-search" type="text" />
+        <div class="regions-search-wrapper">
+          <div class="regions-search-input">
+            <label for="regions-search-list">Search for a region</label>
+            <input id="regions-search-list" type="text" autocomplete="off" />
+          </div>
+          <div
+            id="regions-search-dropdown"
+            class="regions-search-dropdown"
+          ></div>
+        </div>
+        <div id="map-wrapper" class="map__container">
+          <button id="reset-globe">Reset</button>
+        </div>
       </div>
     </div>
     <div
       id="tooltip"
       style="
-        position: absolute;
         opacity: 0;
+        position: absolute;
         background: rgba(0, 0, 0, 0.7);
         color: white;
         padding: 5px;
@@ -32,8 +43,12 @@
         pointer-events: none;
       "
     ></div>
-    <button id="reset-globe">Reset</button>
-
+    <template id="regions-item">
+      <div class="regions-item"></div>
+    </template>
+    <template id="regions-adm">
+      <div class="regions-adm"></div>
+    </template>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
