@@ -133,6 +133,26 @@ counter-clockwise). It is idempotent and safe to run by hand:
 node scripts/normalize_winding.mjs $(find scripts/output -name '*.json')
 ```
 
+#### Degenerate rings
+
+Reversing a ring only helps when it still *has* a winding. Rounding can also
+collapse a sliver until its three remaining points are exactly collinear - a
+ring of zero area. `d3.geoArea` reports such a ring as covering the entire
+sphere, so one of them fills the globe just like a reversed ring, but no
+reversal can fix it.
+
+`normalize_winding.mjs` therefore also drops rings whose shoelace area is zero
+(and the polygon, or the whole feature, when nothing is left). This was found
+in `IDN/gadm41_IDN_4.json`, where the sub-district `Kelupak Mata` rounded down
+to the collinear triangle below and made the file report 510 million km2:
+
+```
+[96.8069,4.6807] -> [96.8072,4.6813] -> [96.8075,4.6819] -> close
+```
+
+Note that `-filter-islands` cannot catch these: the degeneracy is created by
+the output rounding, which happens after every mapshaper cleanup step.
+
 To check a file renders as a country rather than as the globe, compare its
 spherical area against the real one - a reversed file returns roughly the area
 of the Earth (~510 million km2):
